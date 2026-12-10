@@ -1,0 +1,23 @@
+{
+  "corrida_id": null,
+  "inicio_utc": null,
+  "fin_utc": null,
+  "estado_analisis": null,
+  "version_sonarqube": null,
+  "version_scanner": null,
+  "version_analizador_javascript": null,
+  "modo": "MQR",
+  "perfil_javascript_id": null,
+  "perfil_javascript_sha256": null,
+  "proyecto_sonar": null,
+  "tarea_sonar_id": null,
+  "analisis_sonar_id": null,
+  "fuentes_analizadas": [],
+  "medidas_originales_ruta": null,
+  "logs_scanner_ruta": null,
+  "software_quality_maintainability_issues": null,
+  "ncloc": null,
+  "cognitive_complexity": null,
+  "dpm_por_kloc": null,
+  "incidentes": []
+}

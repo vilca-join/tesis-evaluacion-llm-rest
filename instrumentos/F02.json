@@ -1,0 +1,18 @@
+{
+  "corrida_id": null,
+  "inicio_utc": null,
+  "fin_utc": null,
+  "estado_evaluacion": null,
+  "version_playwright": null,
+  "version_node": null,
+  "version_express": null,
+  "entorno_id": null,
+  "revision_git_suite": null,
+  "reporte_playwright_ruta": null,
+  "logs_arranque_ruta": null,
+  "pruebas_planificadas": 15,
+  "pruebas_aprobadas": null,
+  "pfs_pct": null,
+  "resultados": [],
+  "incidentes": []
+}

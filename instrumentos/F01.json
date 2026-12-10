@@ -1,0 +1,23 @@
+{
+  "corrida_id": null,
+  "fase": null,
+  "revision_git_protocolo": null,
+  "escenario_id": null,
+  "modelo_id_estudio": null,
+  "proveedor": null,
+  "modelo_id_api": null,
+  "modelo_version": null,
+  "repeticion": null,
+  "inicio_utc": null,
+  "fin_utc": null,
+  "configuracion_efectiva": {},
+  "prompt_ruta": null,
+  "prompt_sha256": null,
+  "intentos_transporte": [],
+  "respuesta_original_ruta": null,
+  "respuesta_original_sha256": null,
+  "motivo_fin_proveedor": null,
+  "estado_generacion": null,
+  "archivos_generados": [],
+  "incidentes": []
+}
