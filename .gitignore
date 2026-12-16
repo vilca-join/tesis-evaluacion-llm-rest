@@ -1,9 +1,28 @@
+# Configuración local de herramientas
+.codex
+.agents
+.aws
+.vscode/
+.idea/
+
+# Dependencias instaladas, entornos y cachés
 node_modules/
+.npm/
+npm-debug.log*
+.venv/
+venv/
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Credenciales y configuración privada
 .env
 .env.*
+.npmrc
 *.pem
 *.key
+
+# Salidas de evaluación
 playwright-report/
 test-results/
 .scannerwork/
