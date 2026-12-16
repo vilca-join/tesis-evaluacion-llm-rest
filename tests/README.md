@@ -11,6 +11,8 @@
 
 Cada fila `CP` se automatiza como una prueba identificada por ese ID. Son 75 definiciones y 90 posiciones en las seis suites. En la fase definitiva se planifican 810 ejecuciones de pruebas (54 × 15). Preparaciones, solicitudes de seguimiento y aserciones se registran dentro de la prueba correspondiente.
 
+Ejecutar `node tests/reference/verificar.cjs` desde la raíz para comprobar los 90 casos y los seis controles negativos con Node.js. Para ejecutar las mismas aserciones con Playwright, instalar las dependencias y usar `npm.cmd --prefix tests test` en Windows. [Instrucciones de instalación y evaluación](../scripts/README.md#preparar-y-verificar-las-suites).
+
 ## Convenciones de automatización
 
 - Iniciar un proceso de API vacío por `CP`. Crear los datos del caso por las rutas públicas de la API y verificar el estado de cada alta antes del estímulo principal. Un fallo de preparación atribuible a la API hace fallar ese `CP`. Registrar el paso que falló.

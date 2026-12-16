@@ -10,11 +10,12 @@ data/
 │   ├── F01.json
 │   ├── F02.json
 │   ├── F03.json
+│   ├── prompt.txt
 │   └── respuesta-original.txt
 └── processed/definitivo/
     └── corridas.csv
 ```
 
-Copiar las tres plantillas a `data/raw/<fase>/<corrida_id>/` y registrar rutas relativas a la raíz del repositorio en las fichas. El prompt, el código y los reportes del ejemplo se enlazan desde `prompts/S03.txt`, `generated/definitivo/S03-M1-R01/src/` y `reports/definitivo/S03-M1-R01/`, respectivamente. [Plantillas de registro](templates/README.md).
+El script de corridas guarda las fichas y el prompt enviado con rutas relativas a la raíz del repositorio. El código y los reportes del ejemplo se guardan en `generated/definitivo/S03-M1-R01/src/` y `reports/definitivo/S03-M1-R01/`. [Instrucciones](../scripts/README.md) · [Plantillas](templates/README.md).
 
-La matriz se puede exportar con `python scripts/preparar.py plan --salida data/matriz-corridas.csv`. El consolidado registra una fila por corrida según el plan de medición. Conservar una copia de trabajo de los datos, fuentes, reportes y hashes. Git excluye las carpetas de datos de ejecución locales. [Plan de medición y análisis](../analysis/medicion-y-analisis.md).
+La matriz de 54 corridas está disponible para planificar el estudio. El consolidado registra una fila por corrida y mantiene en blanco las métricas pendientes de medición. Conservar una copia de trabajo de los datos, fuentes, reportes y hashes. Git excluye las carpetas de ejecución locales. [Matriz de corridas](matriz-corridas.csv) · [Plan de medición y análisis](../analysis/medicion-y-analisis.md).

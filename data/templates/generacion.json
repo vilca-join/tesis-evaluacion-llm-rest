@@ -1,0 +1,11 @@
+{
+  "proveedor": null,
+  "modelo_id_api": null,
+  "modelo_version": null,
+  "inicio_utc": null,
+  "fin_utc": null,
+  "revision_git_protocolo": null,
+  "configuracion_efectiva": {},
+  "intentos_transporte": [],
+  "motivo_fin_proveedor": null
+}

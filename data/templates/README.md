@@ -9,3 +9,5 @@ Copiar las tres plantillas JSON a `data/raw/<fase>/<corrida_id>/`. `null` indica
 | [F03. Análisis estático](F03.json) | Registra configuración y medidas de SonarQube. | Guardar valores originales, proyecto, identificador de análisis, estado de tarea, inventario de fuentes y resultado derivado de DPM. |
 
 En `resultados` de F02, cada entrada contiene `cp_id`, `estado`, `duracion_ms`, `detalle` y `ruta_evidencia`. En `archivos_generados` de F01, cada entrada contiene `ruta` y `sha256`. Para un incidente, registrar alcance, causa, evidencias y resolución dentro de la ficha afectada.
+
+Para crear las fichas con los scripts, usar `generacion.json` como plantilla de metadatos de la respuesta y `sonar.json` para registrar la configuración del análisis estático. [Instrucciones](../../scripts/README.md).

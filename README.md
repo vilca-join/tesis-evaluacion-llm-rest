@@ -26,20 +26,20 @@ Cada escenario es una API autónoma. Por ejemplo, M1 implementará S03 tres vece
 | Ruta | Contenido |
 | --- | --- |
 | [`scenarios/`](scenarios/contrato-comun.md) | Contrato común, seis especificaciones y requisitos funcionales de las APIs. |
-| [`prompts/`](prompts/base.md) | Instrucción base y destino de los prompts por escenario. |
+| [`prompts/`](prompts/README.md) | Instrucción base y seis prompts completos, uno por escenario. |
 | [`generated/`](generated/README.md) | Destino del código fuente generado por los modelos. |
-| [`tests/`](tests/README.md) | Casos de Playwright documentados con datos, resultados esperados y requisitos asociados. |
-| [`scripts/`](scripts/protocolo.md) | Protocolo experimental y automatización para validar, planificar y componer prompts. |
+| [`tests/`](tests/README.md) | Suites de Playwright, casos documentados y APIs de referencia para verificar sus oráculos. |
+| [`scripts/`](scripts/README.md) | Preparación, registro de respuestas, importación de resultados y exportación de SonarQube. |
 | [`reports/`](reports/README.md) | Destino de reportes y logs de Playwright y SonarQube. |
-| [`data/`](data/README.md) | Datos originales, datos consolidados y plantillas de las fichas F01, F02 y F03. |
-| [`analysis/`](analysis/README.md) | Objetivos, diseño y plan para el análisis estadístico en Python. |
+| [`data/`](data/README.md) | Matriz de 54 corridas, plantillas F01–F03 y convenciones de datos originales y consolidados. |
+| [`analysis/`](analysis/README.md) | Diseño y script de consolidación, descriptivos, contraste de Friedman y ajuste de Holm. |
 
-Ejecutar estos comandos con Python 3 desde la raíz del repositorio.
+Ejecutar desde la raíz para verificar los insumos, probar los oráculos de referencia y consolidar las fichas registradas.
 
 ```powershell
 python scripts/preparar.py validar
-python scripts/preparar.py plan --salida data/matriz-corridas.csv
-python scripts/preparar.py prompt S01 --salida prompts/S01.txt
+node tests/reference/verificar.cjs
+python analysis/analizar.py --fase piloto
 ```
 
-**Estado actual.** Fase documental con el script de preparación disponible. La automatización de las pruebas de Playwright y del análisis estadístico, la selección de versiones, el piloto y las mediciones corresponden a la fase de ejecución.
+La verificación de referencia cuenta 90 casos aprobados y seis controles negativos detectados por HTTP con Node.js. El piloto experimental requiere configurar los modelos, instalar las dependencias de Playwright y habilitar SonarQube. [Evidencia de verificación](reports/verification/referencia.json) · [Instrucciones de ejecución](scripts/README.md).

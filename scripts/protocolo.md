@@ -2,7 +2,7 @@
 
 ## 1. Preparar el banco de pruebas
 
-1. Implementar el evaluador de Playwright en `tests/`, con un test por ID. Usar el contrato común como fuente de los oráculos. El runner inicia una API limpia por test, espera que el proceso atienda, usa un único worker, guarda la salida de Playwright y termina el proceso incluso si la prueba falla. [Casos de prueba](../tests/README.md) · [Contrato común](../scenarios/contrato-comun.md).
+1. Instalar las dependencias y verificar el evaluador de Playwright en `tests/`. El runner inicia una API limpia por test, espera que el proceso atienda, usa un único worker, guarda la salida de Playwright y termina el proceso incluso si la prueba falla. [Preparación del entorno](README.md) · [Casos de prueba](../tests/README.md).
 2. Preparar una misma imagen o entorno de ejecución para todas las APIs, con Node.js y Express fijados a versiones exactas y dependencias bloqueadas. El paquete de Express lo aporta el evaluador. Publicar la API solo dentro del entorno de evaluación. Ejecutar el código de los modelos aislado, con límites registrados de recursos y tiempo, sin secretos ni acceso a red externa. El servicio se alcanza desde Playwright mediante un proxy HTTPS local, común a todas las corridas y con un certificado local de prueba de confianza para Playwright. El proxy y su configuración quedan fuera de `src/`.
 3. Preparar SonarQube Community Build y su scanner. Activar modo MQR, configurar un perfil JavaScript común y verificar las métricas con una muestra de código desechable. Crear un proyecto por corrida.
 4. Preseleccionar M1, M2 y M3 por disponibilidad, capacidad de generar código y acceso a un identificador de versión trazable. Registrar proveedor, ID de API, versión, ruta de acceso y rango temporal. Usar parámetros equivalentes cuando los tres modelos los admitan, incluidos el límite de salida y los controles de muestreo expuestos, como temperatura y `top_p`. Registrar valores efectivos, nivel de razonamiento si existe y diferencias inevitables. Usar solicitudes individuales sin historial ni herramientas. Dejar al proveedor elegir la semilla, con la misma política para las tres repeticiones. Registrar el límite de salida en las unidades de cada proveedor.
@@ -36,10 +36,10 @@ Si un contrato u oráculo cambia a partir del piloto, registrar el cambio y reva
 
 ## Trabajo de implementación pendiente
 
-- [ ] Preparar el entorno Node.js/Express, el proxy local y el runner que arranca una API por prueba.
-- [ ] Automatizar 72 CP específicos y 3 CP transversales reutilizables. Validar las seis suites completas y su inventario de IDs.
-- [ ] Preparar la extracción de archivos de respuesta y la preservación de evidencia por corrida.
-- [ ] Fijar herramientas y perfil de SonarQube. Automatizar la exportación de PM, NCLOC y CC.
-- [ ] Preparar el procesamiento Python de las fichas, la prueba de permutación y las tablas por modelo y escenario.
+- [x] Preparar el runner, el proxy y las suites con 72 CP específicos y 3 CP transversales reutilizables.
+- [x] Verificar las aserciones por HTTP frente a las seis APIs de referencia, con un control negativo por escenario.
+- [x] Implementar el registro de respuestas, la importación de reportes y el procesamiento estadístico en Python.
+- [ ] Instalar las dependencias y ejecutar las seis suites con Playwright en el entorno que se congelará para el experimento.
+- [ ] Fijar versiones y perfil de SonarQube. Verificar la exportación de PM, NCLOC y CC en la instancia del estudio.
 - [ ] Ejecutar el piloto, resolver desviaciones y congelar la revisión definitiva.
 - [ ] Generar y evaluar las 54 implementaciones planificadas. Consolidar los datos del capítulo IV.

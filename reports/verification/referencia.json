@@ -1,0 +1,136 @@
+{
+  "tipo": "verificación de referencia",
+  "motor": "Node.js fetch",
+  "version_node": "v24.13.1",
+  "ejecutado_utc": "2026-12-16T00:16:15.844Z",
+  "total_aprobadas": 90,
+  "controles_negativos_detectados": 6,
+  "por_escenario": [
+    {
+      "escenario": "S01",
+      "aprobadas": [
+        "CP-S01-01",
+        "CP-S01-02",
+        "CP-S01-03",
+        "CP-S01-04",
+        "CP-S01-05",
+        "CP-S01-06",
+        "CP-S01-07",
+        "CP-S01-08",
+        "CP-S01-09",
+        "CP-S01-10",
+        "CP-S01-11",
+        "CP-S01-12",
+        "CP-COM-01",
+        "CP-COM-02",
+        "CP-COM-03"
+      ],
+      "control_negativo_detectado_por": "CP-S01-01"
+    },
+    {
+      "escenario": "S02",
+      "aprobadas": [
+        "CP-S02-01",
+        "CP-S02-02",
+        "CP-S02-03",
+        "CP-S02-04",
+        "CP-S02-05",
+        "CP-S02-06",
+        "CP-S02-07",
+        "CP-S02-08",
+        "CP-S02-09",
+        "CP-S02-10",
+        "CP-S02-11",
+        "CP-S02-12",
+        "CP-COM-01",
+        "CP-COM-02",
+        "CP-COM-03"
+      ],
+      "control_negativo_detectado_por": "CP-S02-01"
+    },
+    {
+      "escenario": "S03",
+      "aprobadas": [
+        "CP-S03-01",
+        "CP-S03-02",
+        "CP-S03-03",
+        "CP-S03-04",
+        "CP-S03-05",
+        "CP-S03-06",
+        "CP-S03-07",
+        "CP-S03-08",
+        "CP-S03-09",
+        "CP-S03-10",
+        "CP-S03-11",
+        "CP-S03-12",
+        "CP-COM-01",
+        "CP-COM-02",
+        "CP-COM-03"
+      ],
+      "control_negativo_detectado_por": "CP-S03-01"
+    },
+    {
+      "escenario": "S04",
+      "aprobadas": [
+        "CP-S04-01",
+        "CP-S04-02",
+        "CP-S04-03",
+        "CP-S04-04",
+        "CP-S04-05",
+        "CP-S04-06",
+        "CP-S04-07",
+        "CP-S04-08",
+        "CP-S04-09",
+        "CP-S04-10",
+        "CP-S04-11",
+        "CP-S04-12",
+        "CP-COM-01",
+        "CP-COM-02",
+        "CP-COM-03"
+      ],
+      "control_negativo_detectado_por": "CP-S04-01"
+    },
+    {
+      "escenario": "S05",
+      "aprobadas": [
+        "CP-S05-01",
+        "CP-S05-02",
+        "CP-S05-03",
+        "CP-S05-04",
+        "CP-S05-05",
+        "CP-S05-06",
+        "CP-S05-07",
+        "CP-S05-08",
+        "CP-S05-09",
+        "CP-S05-10",
+        "CP-S05-11",
+        "CP-S05-12",
+        "CP-COM-01",
+        "CP-COM-02",
+        "CP-COM-03"
+      ],
+      "control_negativo_detectado_por": "CP-S05-01"
+    },
+    {
+      "escenario": "S06",
+      "aprobadas": [
+        "CP-S06-01",
+        "CP-S06-02",
+        "CP-S06-03",
+        "CP-S06-04",
+        "CP-S06-05",
+        "CP-S06-06",
+        "CP-S06-07",
+        "CP-S06-08",
+        "CP-S06-09",
+        "CP-S06-10",
+        "CP-S06-11",
+        "CP-S06-12",
+        "CP-COM-01",
+        "CP-COM-02",
+        "CP-COM-03"
+      ],
+      "control_negativo_detectado_por": "CP-S06-01"
+    }
+  ]
+}

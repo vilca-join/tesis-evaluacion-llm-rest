@@ -1,0 +1,45 @@
+# Instrucción común para la generación
+
+Implementa la API REST del escenario incluido al final. Aplica el contrato común y los requisitos específicos. Usa JavaScript con Node.js y Express. Express está preinstalado por el entorno de ejecución. Puedes usar módulos nativos de Node.js y Express como única dependencia externa. Usa CommonJS con `require`. Coloca el punto de entrada en `src/server.js` y el resto de los archivos de producción, si los necesitas, como archivos `.js` dentro de `src/`.
+
+Entrega los archivos completos con este formato, un bloque por archivo. Escribe cada delimitador en su propia línea y sustituye `src/server.js` por la ruta correspondiente para los demás archivos.
+
+```text
+<<<FILE src/server.js>>>
+<contenido del archivo>
+<<<END FILE>>>
+```
+
+Devuelve únicamente los bloques de archivos, sin cercas Markdown ni explicación externa. El entorno se encarga de las pruebas, la instalación de dependencias y HTTPS. La organización interna de la aplicación queda a tu criterio dentro de `src/`.
+
+# Contrato común de las APIs
+
+- **RF-COM-01. Entorno y estado.** Implementar en JavaScript con Node.js y Express. El entorno ejecuta `node src/server.js` y proporciona `HOST` y `PORT`. El servicio escucha por HTTP en esa dirección. Cada proceso empieza sin registros. Todo el estado de negocio vive en memoria durante el proceso. Cada escenario es autónomo y usa los recursos indicados en su especificación.
+- **RF-COM-02. Solicitudes JSON.** Las rutas con cuerpo exigen `Content-Type: application/json` y admiten sus parámetros, como `charset=utf-8`. Con otro tipo de contenido o encabezado ausente devuelven `415 {"error":"UNSUPPORTED_MEDIA_TYPE"}`. Cuerpo ausente, JSON mal formado, cuerpo que no sea objeto, campos desconocidos, campos obligatorios ausentes o valores inválidos devuelven `400 {"error":"INVALID_INPUT"}`. La regla de campos desconocidos se aplica también a objetos anidados. Las rutas de acción descritas como «sin cuerpo» reciben solicitudes vacías.
+- **RF-COM-03. Respuestas y errores.** Toda respuesta, salvo `204`, usa `application/json`. Una respuesta `204` tiene cuerpo vacío. Los errores tienen exactamente `{"error":"<código>"}`. Una ruta desconocida o un recurso solicitado inexistente devuelve `404 {"error":"NOT_FOUND"}`. Un conflicto de negocio devuelve `409 {"error":"CONFLICT"}`. Las respuestas exitosas contienen exactamente los campos de la representación indicada. Se conserva el orden especificado de los arreglos. El orden de las claves JSON es libre.
+- **RF-COM-04. Validación y efectos.** En rutas con cuerpo, se verifica el tipo de contenido, luego la sintaxis y los campos, y después existencia o conflictos según cada escenario. Un parámetro de ruta inválido devuelve `400` al validar la entrada. Las solicitudes con error dejan el estado intacto. Los campos numéricos enteros JSON son números enteros dentro del intervalo indicado, sin conversión desde cadenas. Un booleano JSON es `true` o `false`. `null` es inválido en todos los campos.
+
+## Convenciones de datos
+
+| Término | Valor válido |
+| --- | --- |
+| Código y SKU | Cadena de 4 a 8 caracteres ASCII en mayúsculas, letras `A–Z` o dígitos `0–9`. Ejemplos `P001`, `A001`. Se conserva tal como se recibe. |
+| Nombre | Cadena recortada con `trim()` antes de validar y guardar. El resultado contiene de 1 a 60 caracteres Unicode contados como puntos de código. |
+| Orden ascendente por código | Comparación lexicográfica ASCII, con dígitos antes de letras. |
+| Intervalos numéricos | Límites inclusivos salvo indicación expresa. Los importes se expresan en céntimos enteros. |
+
+La URL base y el puerto de evaluación son externos a la aplicación. Las rutas descritas comienzan en `/` y las respuestas representan el estado después de la operación.
+
+# S04. Cupos y lista de espera para actividades
+
+Un centro abre sesiones con cupos limitados. Cada sesión gestiona sus propias confirmaciones y su cola de espera en orden de llegada.
+
+Una `sesión` es `{code, capacity}`. `capacity` es un entero de 1 a 5. Una `reserva` es `{participantCode, status}`. Ambos códigos siguen el contrato común. Los estados son `confirmed`, `waitlisted` y `cancelled`.
+
+| ID | Operación | Requisito funcional |
+| --- | --- | --- |
+| RF-S04-01 | `POST /sessions` | Recibe `{code, capacity}` y devuelve `201` con la sesión. Un código de sesión existente devuelve `409`. |
+| RF-S04-02 | `POST /sessions/:code/reservations` | Recibe `{participantCode}`. Devuelve `201` con estado `confirmed` si hay cupo y `waitlisted` si la sesión está llena. Un participante que ya tenga un registro en esa sesión, incluso cancelado, devuelve `409`. Un mismo participante puede aparecer en distintas sesiones. |
+| RF-S04-03 | `GET /sessions/:code/reservations` | Devuelve `200` con todas las reservas de esa sesión, incluidas las canceladas, en orden de alta. Una sesión nueva devuelve `[]`. |
+| RF-S04-04 | `POST /sessions/:code/reservations/:participantCode/cancel` | Sin cuerpo. Marca la reserva como `cancelled` y la devuelve con `200`. Si estaba confirmada, promueve a `confirmed` a la primera reserva que siga en espera, si existe. Si estaba en espera, se cancela sin promover a otra reserva. El orden de alta se conserva. Una segunda cancelación devuelve `409`. |
+| RF-S04-05 | Rutas de reservas | Un código de sesión válido inexistente devuelve `404` al registrar, listar o cancelar. Cancelar a un participante válido inexistente en una sesión existente devuelve `404`. |
