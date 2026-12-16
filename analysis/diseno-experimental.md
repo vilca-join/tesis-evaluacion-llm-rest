@@ -45,5 +45,5 @@ La selección de versiones y parámetros concretos se documentará antes de las 
 | 3.1 Método y 3.2 Tipo y nivel | Objetivos, hipótesis y diseño de este documento. |
 | 3.3 Diseño y 3.4 Población y muestra | Unidad de análisis, selección de escenarios, factor, controles y 54 corridas planificadas. |
 | 3.5 Técnicas e instrumentos | Requisitos en los contratos, pruebas de caja negra y fichas F01, F02 y F03. |
-| 3.6 Procedimiento experimental | [Protocolo de preparación, piloto, generación y evaluación](protocolo.md). |
+| 3.6 Procedimiento experimental | [Protocolo de preparación, piloto, generación y evaluación](../scripts/protocolo.md). |
 | 3.7 Procesamiento y análisis | [Cálculo de indicadores, descriptivos y contraste bloqueado](medicion-y-analisis.md). |

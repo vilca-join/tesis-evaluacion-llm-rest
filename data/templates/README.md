@@ -1,6 +1,6 @@
 # Fichas de registro
 
-Copiar las tres plantillas JSON por corrida. `null` indica un campo pendiente o una observación ausente, con motivo en el campo correspondiente. El valor `0` representa una observación igual a cero. Usar fecha y hora UTC en ISO 8601 y hashes SHA-256 en hexadecimal. Mantener las respuestas y logs originales como evidencia enlazada a las fichas.
+Copiar las tres plantillas JSON a `data/raw/<fase>/<corrida_id>/`. `null` indica un campo pendiente o una observación ausente, con motivo en el campo correspondiente. El valor `0` representa una observación igual a cero. Usar fecha y hora UTC en ISO 8601, hashes SHA-256 en hexadecimal y rutas relativas a la raíz del repositorio. [Evidencia por corrida](../README.md).
 
 | Ficha | Uso | Reglas de completitud |
 | --- | --- | --- |

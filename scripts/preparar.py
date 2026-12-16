@@ -40,24 +40,24 @@ def plan():
 def prompt(escenario):
     archivos = (
         RAIZ / "prompts" / "base.md",
-        RAIZ / "escenarios" / "contrato-comun.md",
-        RAIZ / "escenarios" / f"{escenario}.md",
+        RAIZ / "scenarios" / "contrato-comun.md",
+        RAIZ / "scenarios" / f"{escenario}.md",
     )
     return "\n\n".join(archivo.read_text(encoding="utf-8").strip() for archivo in archivos) + "\n"
 
 
 def validar():
-    comun = (RAIZ / "escenarios" / "contrato-comun.md").read_text(encoding="utf-8")
+    comun = (RAIZ / "scenarios" / "contrato-comun.md").read_text(encoding="utf-8")
     requisitos_comunes = set(re.findall(r"\*\*(RF-COM-\d{2})\.", comun))
     errores = []
     for etiqueta in ("COM", *ESCENARIOS):
         requisitos = set()
         if etiqueta == "COM":
-            archivo_pruebas = RAIZ / "pruebas" / "README.md"
+            archivo_pruebas = RAIZ / "tests" / "README.md"
             cantidad = 3
         else:
-            archivo_pruebas = RAIZ / "pruebas" / f"{etiqueta}.md"
-            especificacion = RAIZ / "escenarios" / f"{etiqueta}.md"
+            archivo_pruebas = RAIZ / "tests" / f"{etiqueta}.md"
+            especificacion = RAIZ / "scenarios" / f"{etiqueta}.md"
             requisitos = set(re.findall(
                 rf"^\| (RF-{etiqueta}-\d{{2}}) \|", especificacion.read_text(encoding="utf-8"), re.M
             ))

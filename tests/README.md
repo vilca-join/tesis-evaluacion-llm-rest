@@ -14,7 +14,7 @@ Cada fila `CP` se automatiza como una prueba identificada por ese ID. Son 75 def
 ## Convenciones de automatización
 
 - Iniciar un proceso de API vacío por `CP`. Crear los datos del caso por las rutas públicas de la API y verificar el estado de cada alta antes del estímulo principal. Un fallo de preparación atribuible a la API hace fallar ese `CP`. Registrar el paso que falló.
-- Usar `APIRequestContext` con la URL de evaluación del escenario. Comparar código, tipo de contenido y cuerpo según el contrato. `400`, `404`, `409` y `415` implican el objeto de error exacto definido en el [contrato común](../escenarios/contrato-comun.md). Para `204`, verificar cuerpo vacío. Comparar arreglos en orden y objetos JSON por claves y valores.
+- Usar `APIRequestContext` con la URL de evaluación del escenario. Comparar código, tipo de contenido y cuerpo según el contrato. `400`, `404`, `409` y `415` implican el objeto de error exacto definido en el [contrato común](../scenarios/contrato-comun.md). Para `204`, verificar cuerpo vacío. Comparar arreglos en orden y objetos JSON por claves y valores.
 - Los identificadores abreviados en los resultados representan los registros completos definidos por su fixture, con los cambios de estado indicados. Si se pide comprobar que se conserva el estado, realizar una nueva consulta a la API y comparar su respuesta.
 - Conservar el reporte JSON y logs de la ejecución. Usar un solo worker, sin reintentos automáticos y con los tiempos límite fijados antes de las corridas definitivas. Mantener las suites y sus fixtures fuera del prompt. [Documentación de pruebas de API de Playwright](https://playwright.dev/docs/api-testing).
 
