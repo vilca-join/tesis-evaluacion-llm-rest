@@ -7,6 +7,7 @@ const crear = (api, datos = alta) => api('POST', ruta, 201, { ...datos, name: da
 module.exports = { ruta, muestra: alta, casos: [
   ['CP-S01-01', async api => {
     await crear(api, { ...alta, name: '  Cuaderno  ' });
+    await api.reiniciar();
     await api('GET', detalle, 200, producto);
   }],
   ['CP-S01-02', async api => {
@@ -44,6 +45,8 @@ module.exports = { ruta, muestra: alta, casos: [
   ['CP-S01-10', async api => {
     await crear(api);
     await api('PATCH', detalle, 400, undefined, {});
+    await api('PATCH', '/products/P404', 404, undefined, { name: 'Válido' });
+    await api('GET', '/products/p001', 400);
     await api('GET', detalle, 200, producto);
   }],
   ['CP-S01-11', async api => {

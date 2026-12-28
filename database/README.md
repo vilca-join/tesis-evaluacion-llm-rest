@@ -1,0 +1,6 @@
+# Esquemas comunes de PostgreSQL
+Cada escenario tiene un esquema SQL fijo, con tablas, tipos, claves y restricciones básicas. No contiene funciones, triggers, procedimientos almacenados ni reglas de negocio que resuelvan las tareas de los modelos. Los identificadores de columnas SQL usan snake_case; la representación HTTP conserva los campos del contrato. S04 usa arrival_order para registrar el orden de alta; S06 usa position (1–5) para conservar las líneas del pedido en orden.
+
+El evaluador crea el esquema del escenario en una base desechable de PostgreSQL antes de cada CP. Todos los modelos de ese escenario reciben el mismo SQL de estructura y el mismo estado de partida. S05 recibe un catálogo precargado; sus filas concretas se mantienen fuera del prompt. Los otros escenarios empiezan sin registros. No se comparten conexiones ni estado entre CP; los reinicios internos de la API dentro de un CP no reinician la base.
+
+El usuario de la API `tesis_app` solo recibe los permisos necesarios sobre las tablas y secuencias: SELECT/INSERT/UPDATE/DELETE en los escenarios con estado; SELECT en S05. El administrador del contenedor prepara el esquema. No usar estas credenciales de laboratorio en ninguna otra base. No ejecutar el reinicio contra datos reales.

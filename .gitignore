@@ -32,3 +32,5 @@ test-results/
 /reports/definitivo/
 /data/raw/
 /data/processed/
+
+/configuracion-modelos.local.json

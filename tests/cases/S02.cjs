@@ -23,6 +23,7 @@ module.exports = { ruta, muestra: { ...p1, name: 'Cuaderno', priceCents: 800 }, 
   }],
   ['CP-S02-03', async api => {
     await cargar(api);
+    await api.reiniciar();
     await listar(api, '', [p4, p1, p2, p3]);
   }],
   ['CP-S02-04', async api => {
@@ -45,7 +46,7 @@ module.exports = { ruta, muestra: { ...p1, name: 'Cuaderno', priceCents: 800 }, 
     await cargar(api);
     await listar(api, '?page=3&limit=2', [], 4, 3, 2);
   }],
-  ['CP-S02-09', api => api('GET', ruta + '?limit=26', 400)],
+  ['CP-S02-09', async api => { await api('GET', ruta + '?limit=26', 400); await api('GET', ruta + '?page=01', 400); await api('GET', ruta + '?limit=1.5', 400); }],
   ['CP-S02-10', api => api('GET', ruta + '?minPriceCents=1001&maxPriceCents=1000', 400)],
   ['CP-S02-11', api => api('GET', ruta + '?page=1&page=2', 400)],
   ['CP-S02-12', api => api('GET', ruta + '?orden=precio', 400)],

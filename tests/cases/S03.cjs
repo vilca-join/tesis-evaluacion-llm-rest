@@ -6,6 +6,7 @@ const crear = (api, datos = inicial) => api('POST', ruta, 201, datos, datos);
 module.exports = { ruta, muestra: inicial, casos: [
   ['CP-S03-01', async api => {
     await crear(api);
+    await api.reiniciar();
     await api('GET', ruta + '/R001', 200, inicial);
   }],
   ['CP-S03-02', async api => {
@@ -21,6 +22,7 @@ module.exports = { ruta, muestra: inicial, casos: [
   ['CP-S03-04', async api => {
     await crear(api);
     await api('POST', ruta, 409, undefined, reserva('R002', 'NORTE', 11, 13));
+    await api('POST', ruta, 409, undefined, reserva('R003', 'NORTE', 9, 15));
   }],
   ['CP-S03-05', async api => {
     await crear(api);

@@ -19,5 +19,17 @@
   "motivo_fin_proveedor": null,
   "estado_generacion": null,
   "archivos_generados": [],
-  "incidentes": []
+  "incidentes": [],
+  "modelo_version_prevista": null,
+  "id_solicitud_proveedor": null,
+  "id_respuesta_proveedor": null,
+  "modelo_version_reportada": null,
+  "endpoint_proveedor": null,
+  "respuesta_proveedor_ruta": null,
+  "respuesta_proveedor_sha256": null,
+  "solicitud_proveedor_ruta": null,
+  "solicitud_proveedor_sha256": null,
+  "uso_tokens": null,
+  "estado_formato": null,
+  "desviacion_version": false
 }

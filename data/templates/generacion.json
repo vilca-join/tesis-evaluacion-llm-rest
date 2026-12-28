@@ -7,5 +7,16 @@
   "revision_git_protocolo": null,
   "configuracion_efectiva": {},
   "intentos_transporte": [],
-  "motivo_fin_proveedor": null
+  "motivo_fin_proveedor": null,
+  "modelo_version_prevista": null,
+  "id_solicitud_proveedor": null,
+  "id_respuesta_proveedor": null,
+  "modelo_version_reportada": null,
+  "endpoint_proveedor": null,
+  "respuesta_proveedor_ruta": null,
+  "respuesta_proveedor_sha256": null,
+  "solicitud_proveedor_ruta": null,
+  "solicitud_proveedor_sha256": null,
+  "uso_tokens": null,
+  "desviacion_version": false
 }

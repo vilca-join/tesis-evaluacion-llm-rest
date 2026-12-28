@@ -20,23 +20,23 @@ Estudio cuantitativo aplicado, de alcance comparativo, con control de condicione
 | --- | --- | --- |
 | Caso de negocio | Familia de tareas. Describe qué problema se pide resolver. | 3 |
 | Escenario | Especificación completa de una API, idéntica para todos los modelos. | 6, dos por caso |
-| Modelo | Proveedor, ID y versión definidos antes de la fase definitiva. | 3 |
+| Modelo | OpenAI (M1), Anthropic (M2) y Google (M3); IDs, versiones exactas y parámetros por fijar antes del piloto y confirmar en la fase definitiva. | 3 |
 | Repetición | Una nueva solicitud con el mismo prompt del escenario y la misma configuración del modelo. | 3 por combinación escenario–modelo |
 | Implementación | Respuesta materializada y evaluada de forma individual. | 54 planificadas |
 
-La selección de escenarios es intencional. C01 cubre manejo de recursos y consultas. C02 introduce restricciones entre reservas y orden de atención. C03 incorpora reglas cuantitativas y cambios de estado con actualización de inventario. Los dos escenarios de cada caso empiezan con datos vacíos, tienen contratos propios y se ejecutan de forma autónoma. Se mantienen 3 repeticiones para observar variabilidad entre respuestas a la misma especificación.
+La selección de escenarios es intencional. C01 cubre manejo de recursos y consultas. C02 introduce restricciones entre reservas y orden de atención. C03 incorpora reglas cuantitativas y cambios de estado con actualización de inventario. Los escenarios tienen contratos y esquemas propios y se ejecutan de forma autónoma: S05 inicia con un catálogo fijo de productos; los otros cinco, sin registros. Se prevé un piloto separado de 9 implementaciones (una por modelo en S01, S04 y S06). Se mantienen 3 repeticiones para observar variabilidad entre respuestas a la misma especificación.
 
 ## 3. Controles
 
 | Se mantiene fijo | Aplicación |
 | --- | --- |
 | Especificación y estrategia de generación | Un mismo prompt por escenario en español y una solicitud nueva por repetición, sin ejemplos de solución ni retroalimentación. |
-| Tecnología | JavaScript, Node.js y Express; un mismo entorno, dependencias y límites por escenario para todos los modelos. |
-| Estado inicial y evaluación | Estado en memoria, vacío por proceso. Mismas pruebas HTTP(S), datos, secuencia de cada prueba y criterios de aceptación por escenario. |
+| Tecnología | JavaScript, Node.js, Express, PostgreSQL y pg; dependencias, configuración y límites comunes. La arquitectura interna y la lógica de negocio son decisión del modelo. |
+| Estado inicial y evaluación | Esquema SQL fijo por escenario, reinicializado antes de cada CP. Los CP de persistencia reinician solo el proceso y conservan la base. Mismas pruebas HTTP(S), datos iniciales, orden y criterios de aceptación por escenario. |
 | Evaluación estática | Una versión de SonarQube Community Build en modo MQR, un perfil JavaScript y la misma selección de fuentes. |
 | Trazabilidad | ID de corrida, hashes de insumos y código, configuración, logs, reportes y motivos de los datos ausentes. |
 
-La selección de versiones y parámetros concretos se documentará antes de las corridas definitivas. El protocolo propone HTTP en el proceso Node.js y HTTPS en el punto de entrada de evaluación para mantener el uso de HTTPS previsto en la matriz con una configuración de TLS común. La persistencia en memoria y la elección de casos son decisiones de este diseño.
+La selección de versiones y parámetros concretos se documentará antes de las corridas definitivas. El protocolo propone HTTP en el proceso Node.js y HTTPS en el punto de entrada de evaluación para mantener el uso de HTTPS previsto en la matriz con una configuración de TLS común. La base de datos, el entorno y los instrumentos son aportados por los investigadores; el código fuente generado no se corrige. Los seis órdenes de modelos se usan de manera balanceada y se conservan en la matriz de corridas.
 
 ## 4. Correspondencia con el capítulo III
 

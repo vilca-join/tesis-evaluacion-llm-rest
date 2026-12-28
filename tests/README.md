@@ -11,11 +11,11 @@
 
 Cada fila `CP` se automatiza como una prueba identificada por ese ID. Son 75 definiciones y 90 posiciones en las seis suites. En la fase definitiva se planifican 810 ejecuciones de pruebas (54 × 15). Preparaciones, solicitudes de seguimiento y aserciones se registran dentro de la prueba correspondiente.
 
-Ejecutar `node tests/reference/verificar.cjs` desde la raíz para comprobar los 90 casos y los seis controles negativos con Node.js. Para ejecutar las mismas aserciones con Playwright, instalar las dependencias y usar `npm.cmd --prefix tests test` en Windows. [Instrucciones de instalación y evaluación](../scripts/README.md#preparar-y-verificar-las-suites).
+Ejecutar las referencias PostgreSQL y las suites Playwright en Compose siguiendo las instrucciones del entorno experimental. La evidencia histórica en reports/verification/referencia.json corresponde al diseño anterior en memoria; queda como antecedente; la evidencia local PostgreSQL se encuentra en reports/verification/referencia-postgresql.json. Repetir en la imagen Docker congelada. [Instrucciones de instalación y evaluación](../scripts/README.md#preparar-y-verificar-las-suites).
 
 ## Convenciones de automatización
 
-- Iniciar un proceso de API vacío por `CP`. Crear los datos del caso por las rutas públicas de la API y verificar el estado de cada alta antes del estímulo principal. Un fallo de preparación atribuible a la API hace fallar ese `CP`. Registrar el paso que falló.
+- Antes de cada CP, el evaluador recrea exclusivamente el esquema de la base desechable, aplica su SQL y carga los datos iniciales de S05. Inicia un proceso nuevo. Crear los demás datos por rutas públicas y verificar cada alta antes del estímulo principal. En los CP que comprueban persistencia se reinicia solo el proceso, sin restablecer la base, y se vuelven a consultar las rutas. Un fallo de preparación atribuible a la API hace fallar ese `CP`. Registrar el paso que falló.
 - Usar `APIRequestContext` con la URL de evaluación del escenario. Comparar código, tipo de contenido y cuerpo según el contrato. `400`, `404`, `409` y `415` implican el objeto de error exacto definido en el [contrato común](../scenarios/contrato-comun.md). Para `204`, verificar cuerpo vacío. Comparar arreglos en orden y objetos JSON por claves y valores.
 - Los identificadores abreviados en los resultados representan los registros completos definidos por su fixture, con los cambios de estado indicados. Si se pide comprobar que se conserva el estado, realizar una nueva consulta a la API y comparar su respuesta.
 - Conservar el reporte JSON y logs de la ejecución. Usar un solo worker, sin reintentos automáticos y con los tiempos límite fijados antes de las corridas definitivas. Mantener las suites y sus fixtures fuera del prompt. [Documentación de pruebas de API de Playwright](https://playwright.dev/docs/api-testing).
@@ -30,7 +30,7 @@ Para cada escenario usar un `POST` que requiera JSON. La única excepción es `C
 | S02 | `/products` | `{"sku":"P001","name":"Cuaderno","category":"office","priceCents":800}` |
 | S03 | `/bookings` | `{"code":"R001","room":"NORTE","start":10,"end":14}` |
 | S04 | `/sessions` | `{"code":"T001","capacity":2}` |
-| S05 | `/quotes` | `{"lines":[{"sku":"P001","quantity":1,"priceCents":800}]}` |
+| S05 | `/quotes` | `{"lines":[{"sku":"P001","quantity":1}]}` |
 | S06 | `/items` | `{"sku":"P001","stock":2}` |
 
 | ID | Requisitos | Estímulo y resultado esperado |
@@ -39,4 +39,4 @@ Para cada escenario usar un `POST` que requiera JSON. La única excepción es `C
 | CP-COM-02 | RF-COM-02, RF-COM-03 | Enviar como texto el cuerpo válido de la tabla con `Content-Type: text/plain`. Debe devolver `415`. |
 | CP-COM-03 | RF-COM-03 | `GET /ruta-inexistente` debe devolver `404`. |
 
-`RF-COM-01` se comprueba mediante el arranque controlado y el aislamiento de estado de todos los casos. `RF-COM-04` se aplica a las pruebas de entrada inválida y a las consultas de estado posteriores a un error.
+`RF-COM-01` se comprueba mediante el arranque controlado, el aislamiento de estado y, en los casos con escritura, la persistencia tras reiniciar el proceso. `RF-COM-04` se aplica a las pruebas de entrada inválida y a las consultas de estado posteriores a un error.

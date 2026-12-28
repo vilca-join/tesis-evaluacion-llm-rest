@@ -1,0 +1,23 @@
+{
+  "M1": {
+    "proveedor": "openai",
+    "modelo_id_api": null,
+    "modelo_version_prevista": null,
+    "max_tokens": null,
+    "parametros": {}
+  },
+  "M2": {
+    "proveedor": "anthropic",
+    "modelo_id_api": null,
+    "modelo_version_prevista": null,
+    "max_tokens": null,
+    "parametros": {}
+  },
+  "M3": {
+    "proveedor": "google",
+    "modelo_id_api": null,
+    "modelo_version_prevista": null,
+    "max_tokens": null,
+    "parametros": {}
+  }
+}

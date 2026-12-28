@@ -15,6 +15,7 @@ from preparar import RAIZ
 ID_CORRIDA = re.compile(r"(?:(PIL)-)?(S0[1-6])-(M[1-3])-(R0[1-3])")
 BLOQUE = re.compile(r"^<<<FILE ([^\r\n]+)>>>\r?\n(.*?)^<<<END FILE>>>\r?$", re.M | re.S)
 ARCHIVO_JS = re.compile(r"src/(?:[\w-]+/)*[\w.-]+\.js", re.ASCII)
+FALLOS_ARTEFACTO = {"sin_fuentes", "sin_entrada", "extraccion_ambigua"}
 METRICAS = ("software_quality_maintainability_issues", "ncloc", "cognitive_complexity")
 
 
@@ -64,8 +65,11 @@ def extraer(texto):
         partes = PurePosixPath(nombre).parts
         if (not ARCHIVO_JS.fullmatch(nombre) or '..' in partes
                 or any(re.fullmatch(r"(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])", parte.split('.')[0], re.I) for parte in partes)
-                or clave in nombres or re.search(r'^<<<FILE ', contenido, re.M)):
+                or re.search(r'^<<<FILE ', contenido, re.M)):
             incidencias.append(f"Bloque descartado: {nombre!r}.")
+            continue
+        if clave in nombres:
+            incidencias.append(f"Ruta duplicada ambigua: {nombre!r}.")
             continue
         archivos[nombre] = contenido.encode("utf-8")
         nombres.add(clave)
@@ -82,8 +86,7 @@ def registrar(args, raw, generado, raiz, fase, escenario, modelo, repeticion):
     for campo in ("proveedor", "modelo_id_api", "modelo_version"):
         if not metadatos.get(campo):
             raise ValueError(f"Falta {campo} en los metadatos de generación.")
-    for campo in ("proveedor", "modelo_id_api", "modelo_version", "inicio_utc", "fin_utc", "configuracion_efectiva",
-                  "intentos_transporte", "motivo_fin_proveedor", "revision_git_protocolo"):
+    for campo in (plantilla("generacion").keys() & f01.keys()):
         if campo in metadatos:
             f01[campo] = metadatos[campo]
 
@@ -92,11 +95,15 @@ def registrar(args, raw, generado, raiz, fase, escenario, modelo, repeticion):
     archivos, incidencias = extraer(original.decode("utf-8")) if original is not None else ({}, [])
     if original is None:
         estado = "sin_respuesta"
+    elif any(i.startswith("Ruta duplicada ambigua:") for i in incidencias):
+        estado = "extraccion_ambigua"
+        archivos = {}
     elif "src/server.js" not in archivos:
         estado = "sin_entrada" if archivos else "sin_fuentes"
     else:
-        estado = "formato_invalido" if incidencias else "materializada"
+        estado = "materializada"
 
+    f01["estado_formato"] = ("sin_respuesta" if original is None else "con_incidencias" if incidencias or not archivos else "conforme")
     raw.mkdir(parents=True, exist_ok=False)
     prompt_ruta = raw / "prompt.txt"
     prompt_ruta.write_bytes(prompt_original)
@@ -129,11 +136,19 @@ def importar_funcional(args, raw, reportes, raiz, escenario, generacion):
     f02 = plantilla("F02")
     f02.update(corrida_id=args.corrida_id, version_playwright=args.version_playwright,
                version_node=args.version_node, version_express=args.version_express,
-               entorno_id=args.entorno, revision_git_suite=args.revision)
+               entorno_id=args.entorno, revision_git_suite=args.revision, version_postgresql=args.version_postgresql,
+               version_pg=args.version_pg, esquema_sha256=sha((RAIZ / "database" / f"{escenario}.sql").read_bytes()),
+               seed_sha256=sha((RAIZ / "database" / "S05.seed.sql").read_bytes()) if escenario == "S05" else None)
     observado = {}
     evidencia = None
-    fallo_generado = generacion in {"sin_fuentes", "sin_entrada", "formato_invalido"}
+    fallo_generado = generacion in FALLOS_ARTEFACTO
     incidente = args.incidente
+    if generacion == "sin_respuesta":
+        incidente = incidente or "No se recibió una respuesta válida del proveedor."
+    if args.reporte and fallo_generado:
+        raise ValueError("Un artefacto no materializable no debe ejecutarse.")
+    if args.reporte and generacion == "sin_respuesta":
+        raise ValueError("No existe una respuesta que evaluar.")
     if args.reporte:
         reporte = leer_json(args.reporte)
         evidencia = copiar_evidencia(args.reporte, reportes / "playwright", "reporte")
@@ -150,6 +165,8 @@ def importar_funcional(args, raw, reportes, raiz, escenario, generacion):
                 raise ValueError(f"Inventario de pruebas inválido: {identificador}.")
             intento = intentos[0] if intentos else {}
             anotaciones = prueba.get("annotations", []) + intento.get("annotations", [])
+            if any(a.get("description") == "infraestructura" for a in anotaciones):
+                incidente = incidente or "Fallo de infraestructura del evaluador."
             arranque_fallido = any(a.get("description") == "arranque_api" for a in anotaciones)
             observado[identificador] = intento, arranque_fallido
         if set(observado) == set(ids) and all(arranque for _, arranque in observado.values()):
@@ -216,6 +233,18 @@ def importar_sonar(args, raw, reportes, raiz):
     return f03["estado_analisis"]
 
 
+def verificar_fuentes(raiz, generado, f01):
+    esperados = {a["ruta"]: a["sha256"] for a in f01["archivos_generados"]}
+    if not generado.exists():
+        if esperados:
+            raise ValueError("No existe el directorio de las fuentes registradas.")
+        return
+    reales = {p.relative_to(raiz).as_posix(): sha(p.read_bytes())
+               for p in (generado / "src").rglob("*.js") if p.is_file() and not p.is_symlink()}
+    if reales != esperados:
+        raise ValueError("El inventario o hash de las fuentes difiere de F01.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raiz", type=Path, default=RAIZ, help="Directorio de salida de la evidencia.")
@@ -230,11 +259,13 @@ def main():
     funcional.add_argument("--reporte", type=Path)
     funcional.add_argument("--incidente")
     funcional.add_argument("--confirmar-fallo-arranque", action="store_true")
-    for opcion in ("version-playwright", "version-node", "version-express", "entorno", "revision"):
+    for opcion in ("version-playwright", "version-node", "version-express", "version-postgresql", "version-pg", "entorno", "revision"):
         funcional.add_argument(f"--{opcion}")
     sonar = comandos.add_parser("sonar")
-    sonar.add_argument("--medidas", type=Path, required=True)
-    sonar.add_argument("--metadatos", type=Path, required=True)
+    origen_sonar = sonar.add_mutually_exclusive_group(required=True)
+    origen_sonar.add_argument("--medidas", type=Path)
+    origen_sonar.add_argument("--incidente")
+    sonar.add_argument("--metadatos", type=Path)
     sonar.add_argument("--log", type=Path)
     for comando in (registro, funcional, sonar):
         comando.add_argument("corrida_id")
@@ -253,9 +284,23 @@ def main():
             estado = registrar(args, raw, generado, raiz, fase, escenario, modelo, repeticion)
         else:
             f01 = leer_json(raw / "F01.json")
+            verificar_fuentes(raiz, generado, f01)
             if args.accion == "funcional":
                 estado = importar_funcional(args, raw, reportes, raiz, escenario, f01["estado_generacion"])
+            elif args.incidente:
+                f03 = plantilla("F03")
+                f03.update(corrida_id=args.corrida_id, estado_analisis="sin_medicion",
+                           incidentes=[args.incidente])
+                guardar_json(raw / "F03.json", f03)
+                estado = "sin_medicion"
             else:
+                if not args.metadatos:
+                    raise ValueError("Indicar --metadatos para importar medidas.")
+                meta = leer_json(args.metadatos)
+                prefijo = generado.relative_to(raiz).as_posix() + "/"
+                fuentes_esperadas = sorted(a["ruta"].removeprefix(prefijo) for a in f01["archivos_generados"])
+                if sorted(meta.get("fuentes_analizadas", [])) != fuentes_esperadas:
+                    raise ValueError("SonarQube no incluyó exactamente el inventario de F01.")
                 estado = importar_sonar(args, raw, reportes, raiz)
         print(f"{args.corrida_id}: {estado}")
     except (OSError, ValueError, KeyError, TypeError) as error:

@@ -14,5 +14,9 @@
   "pruebas_aprobadas": null,
   "pfs_pct": null,
   "resultados": [],
-  "incidentes": []
+  "incidentes": [],
+  "version_postgresql": null,
+  "version_pg": null,
+  "esquema_sha256": null,
+  "seed_sha256": null
 }

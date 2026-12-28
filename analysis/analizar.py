@@ -49,6 +49,8 @@ def consolidar(raiz, fase):
             "modelo_id_api": f01.get("modelo_id_api"),
             "modelo_version": f01.get("modelo_version"),
             "estado_generacion": f01.get("estado_generacion"),
+            "estado_formato": f01.get("estado_formato"),
+            "desviacion_version": f01.get("desviacion_version"),
             "estado_evaluacion": f02.get("estado_evaluacion"),
             "estado_analisis": f03.get("estado_analisis"),
             "pfs_pct": pfs,
@@ -106,7 +108,7 @@ def resumen_indicador(filas, indicador, fase):
                 "repeticiones": valores, "n_valido": len(medidos), "n_ausente": reps - len(medidos),
                 "mediana": mediana, "rango": [min(medidos), max(medidos)] if medidos else None,
             }
-            if len(medidos) == reps:
+            if len(medidos) == reps and not any(fila.get("desviacion_version") for fila in registros):
                 medianas[escenario][modelo] = mediana
         actuales = medianas[escenario]
         diferencia[escenario] = {f"{a}-{b}": actuales[a] - actuales[b] for a, b in combinations(MODELOS, 2)

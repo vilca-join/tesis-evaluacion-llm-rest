@@ -1,0 +1,41 @@
+name: tesis-rest
+services:
+  db:
+    image: postgres:17.7-bookworm
+    environment:
+      POSTGRES_DB: tesis_eval
+      POSTGRES_USER: tesis_admin
+      POSTGRES_PASSWORD: tesis_admin_local
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tesis_admin -d tesis_eval"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [laboratorio]
+  evaluator:
+    build:
+      context: .
+      dockerfile: scripts/Dockerfile
+    image: tesis-rest-eval
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TESIS_BD_DESECHABLE: "1"
+      TESIS_ADMIN_DATABASE_URL: postgresql://tesis_admin:tesis_admin_local@db:5432/tesis_eval
+      TESIS_DATABASE_URL: postgresql://tesis_app:tesis_app_local@db:5432/tesis_eval
+    networks: [laboratorio]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 128
+networks:
+  laboratorio:
+    internal: true
+volumes:
+  db_data:

@@ -28,6 +28,7 @@ module.exports = { ruta, muestra: articulo('P001', 2), casos: [
     await crearArticulo(api, 'P002', 3);
     const lines = [linea('P002', 1), linea('P001', 2)];
     await pedir(api, lines);
+    await api.reiniciar();
     await consultar(api, lines);
     await consultarStock(api, 'P001', 0);
     await consultarStock(api, 'P002', 2);
@@ -80,6 +81,7 @@ module.exports = { ruta, muestra: articulo('P001', 2), casos: [
     await pedir(api, habituales);
     await cambiar(api, 'cancel', habituales, 'cancelled');
     await api('POST', orden + '/cancel', 409);
+    await api('POST', orden + '/confirm', 409);
     await consultarStock(api, 'P001', 4);
     await consultar(api, habituales, 'cancelled');
   }],
@@ -88,6 +90,7 @@ module.exports = { ruta, muestra: articulo('P001', 2), casos: [
     await pedir(api, habituales);
     await cambiar(api, 'confirm', habituales, 'confirmed');
     await api('POST', orden + '/cancel', 409);
+    await api('POST', orden + '/confirm', 409);
     await consultarStock(api, 'P001', 2);
     await consultar(api, habituales, 'confirmed');
   }],

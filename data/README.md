@@ -16,6 +16,6 @@ data/
     └── corridas.csv
 ```
 
-El script de corridas guarda las fichas y el prompt enviado con rutas relativas a la raíz del repositorio. El código y los reportes del ejemplo se guardan en `generated/definitivo/S03-M1-R01/src/` y `reports/definitivo/S03-M1-R01/`. [Instrucciones](../scripts/README.md) · [Plantillas](templates/README.md).
+El script de corridas guarda las fichas y el prompt enviado con rutas relativas a la raíz del repositorio. Los JSON de solicitud y respuesta de proveedor se guardan en reports/<fase>/<corrida_id>/generacion/ con sus hashes y rutas en F01. El código y los reportes del ejemplo se guardan en `generated/definitivo/S03-M1-R01/src/` y `reports/definitivo/S03-M1-R01/`. [Instrucciones](../scripts/README.md) · [Plantillas](templates/README.md).
 
 La matriz de 54 corridas está disponible para planificar el estudio. El consolidado registra una fila por corrida y mantiene en blanco las métricas pendientes de medición. Conservar una copia de trabajo de los datos, fuentes, reportes y hashes. Git excluye las carpetas de ejecución locales. [Matriz de corridas](matriz-corridas.csv) · [Plan de medición y análisis](../analysis/medicion-y-analisis.md).

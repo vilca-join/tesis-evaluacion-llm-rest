@@ -43,7 +43,9 @@ def prompt(escenario):
         RAIZ / "scenarios" / "contrato-comun.md",
         RAIZ / "scenarios" / f"{escenario}.md",
     )
-    return "\n\n".join(archivo.read_text(encoding="utf-8").strip() for archivo in archivos) + "\n"
+    base = "\n\n".join(archivo.read_text(encoding="utf-8").strip() for archivo in archivos)
+    esquema = (RAIZ / "database" / f"{escenario}.sql").read_text(encoding="utf-8").strip()
+    return base + "\n\n## Esquema PostgreSQL proporcionado (solo estructura)\n\n```sql\n" + esquema + "\n```\n"
 
 
 def validar():

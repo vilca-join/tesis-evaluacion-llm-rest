@@ -55,6 +55,7 @@ module.exports = { ruta, muestra: { code: 'T001', capacity: 2 }, casos: [
     await inscribir(api, 'A001');
     await inscribir(api, 'A003', 'waitlisted');
     await inscribir(api, 'A002', 'waitlisted');
+    await api.reiniciar();
     await cancelar(api, 'A001');
     await api('GET', inscripciones(), 200, [registro('A001', 'cancelled'), registro('A003'), registro('A002', 'waitlisted')]);
   }],
@@ -76,7 +77,7 @@ module.exports = { ruta, muestra: { code: 'T001', capacity: 2 }, casos: [
     await api('POST', inscripciones(), 409, undefined, { participantCode: 'A001' });
     await inscribir(api, 'A002');
   }],
-  ['CP-S04-11', api => api('POST', inscripciones('T404'), 404, undefined, { participantCode: 'A001' })],
+  ['CP-S04-11', async api => { await api('POST', inscripciones('T404'), 404, undefined, { participantCode: 'A001' }); await api('GET', inscripciones('T404'), 404); await api('POST', inscripciones('T404')+'/A001/cancel', 404); }],
   ['CP-S04-12', async api => {
     await sesion(api);
     await cancelar(api, 'A999', 404);

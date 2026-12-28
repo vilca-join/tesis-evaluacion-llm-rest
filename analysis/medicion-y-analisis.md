@@ -8,7 +8,7 @@
 | DPM (incidencias por KLOC) | `1000 × PM / NCLOC`, con `PM` igual a incidencias de mantenibilidad en modo MQR. Un DPM menor indica menos incidencias medidas por unidad de tamaño. | F03 y respuesta de SonarQube. |
 | CC (puntos) | Valor total de `cognitive_complexity` del proyecto. Se interpreta dentro del escenario, junto con NCLOC. | F03 y respuesta de SonarQube. |
 
-En la matriz pegada aparece `PFS=(PS/TP)/100`. La expresión usada aquí es la del marco teórico de la tesis, `PFS=100×PS/TP`. Por ejemplo, `12/15` equivale a `80 %`. La matriz de operacionalización debe quedar con la misma fórmula y con `TP` como símbolo del total planificado.
+La fórmula de la matriz de operacionalización y el marco teórico debe coincidir: `PFS=100×PS/TP`; por ejemplo, `12/15` equivale a `80 %`.
 
 ## Obtención de medidas estáticas
 
@@ -21,9 +21,11 @@ Exportar `software_quality_maintainability_issues` (PM), `ncloc` (NCLOC) y `cogn
 | Situación | Registro funcional | Registro estático |
 | --- | --- | --- |
 | La API atiende y se evalúa | Cada ID tiene resultado `aprobada` o `fallida`. Cuentan como fallidas las preparaciones o solicitudes que fallan por causa de la API. El numerador cuenta solo aprobadas. | Analizar el código generado. |
-| El modelo devuelve un rechazo, salida no materializable o una API que no arranca por un defecto propio verificado | Mantener `TP=15`, `PS=0` y `PFS=0 %`. Registrar los 15 IDs como `no_ejecutada_por_artefacto` con la evidencia del fallo. | Analizar las fuentes extraíbles si son suficientes para obtener medidas válidas. Registrar las métricas no disponibles como nulas. |
+| El modelo devuelve un rechazo, salida no materializable o una API que no arranca por un defecto propio verificado | Mantener `TP=15`, `PS=0` y `PFS=0 %`. Registrar los 15 IDs como `no_ejecutada_por_artefacto` con la evidencia del fallo. | Analizar las fuentes extraíbles inequívocas si son suficientes para obtener medidas válidas. Una ruta duplicada ambigua impide materializar la respuesta. Registrar las métricas no disponibles como nulas. |
 | Falta la respuesta del proveedor, falla la infraestructura o el reporte queda incompleto por causas ajenas a la API | Registrar el intento y aplicar el protocolo de recuperación. Si sigue sin poder medirse la suite completa, dejar PFS nulo y registrar los IDs afectados. | Ejecutar o recuperar el análisis si hay código. Si permanece inválido, dejar las métricas afectadas como nulas. |
 | NCLOC igual a cero o no disponible | Conservar el resultado funcional según corresponda. | DPM nulo. Conservar CC solo si procede de un análisis válido de código fuente. |
+
+El texto adicional fuera de bloques completos se registra como incidencia de formato: si existe un artefacto inequívoco con punto de entrada, se evalúa normalmente, sin penalización independiente. El código se conserva sin correcciones. Las desviaciones de versión o una versión no verificable quedan marcadas y los bloques afectados se excluyen del contraste primario hasta que se resuelva la desviación.
 
 La decisión sobre la causa del fallo se basa en los logs y en una comprobación del entorno con el mismo evaluador sobre una referencia. Consolidar para cada indicador el número de corridas planificadas, válidas y ausentes, desglosado por modelo y escenario. Un nulo representa ausencia de medida. Conservar la precisión completa en los cálculos y redondear solo al presentar tablas.
 
